@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vértice — Guias Práticos de Tecnologia Comercial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#visao-geral" class="brand">Vértice</a>
+
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a href="#visao-geral">Visão Geral</a>
+          <a href="#guia">Passo a Passo</a>
+          <a href="#simulador">Simulador CRM</a>
+          <a href="#prova">Prova Opcional</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary btn-desktop-only" id="header-start-btn">
+            Começar Guia
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-label="Abrir menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav aria-label="Navegação móvel">
+          <a href="#visao-geral" class="mobile-nav-link">Visão Geral</a>
+          <a href="#guia" class="mobile-nav-link">Passo a Passo</a>
+          <a href="#simulador" class="mobile-nav-link">Simulador CRM</a>
+          <a href="#prova" class="mobile-nav-link">Prova Opcional</a>
+          <button type="button" class="btn btn-primary full-width" id="mobile-start-btn">
+            Começar Guia
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="visao-geral" class="section border-bottom">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <p class="kicker">Guia Prático de Tecnologia Comercial · 12 Módulos · Prova Opcional</p>
+                <h1>Engenharia de Fechamento para Projetos Web e Sistemas</h1>
+                <p class="lead">
+                  Aprenda o método passo a passo para eliminar o gargalo entre o “gostei” e a assinatura, conduzir reuniões objetivas de 15 minutos, decodificar objeções e operar seu CRM como um trilho de próximo passo.
+                </p>
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" id="hero-start-btn">
+                  Iniciar Passo 01 →
+                </button>
+                <a href="#prova" class="btn btn-secondary">Ir para Prova Opcional</a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <svg
+                viewBox="0 0 640 360"
+                class="hero-svg"
+                role="img"
+                aria-label="Diagrama vetorial de fluxo comercial contínuo"
+              >
+                <defs>
+                  <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.2" />
+                    <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="#0d1422" />
+                <g stroke="#1e293b" stroke-width="1">
+                  <line x1="0" y1="90" x2="640" y2="90" />
+                  <line x1="0" y1="180" x2="640" y2="180" />
+                  <line x1="0" y1="270" x2="640" y2="270" />
+                  <line x1="160" y1="0" x2="160" y2="360" />
+                  <line x1="320" y1="0" x2="320" y2="360" />
+                  <line x1="480" y1="0" x2="480" y2="360" />
+                </g>
+                <path
+                  d="M65 180 L175 180 L235 120 L385 120 L445 180 L575 180"
+                  fill="none"
+                  stroke="url(#lineGrad)"
+                  stroke-width="3"
+                />
+                <path
+                  d="M175 180 L235 240 L385 240 L445 180"
+                  fill="none"
+                  stroke="#334155"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                />
+                <g fill="#101624" stroke="#38bdf8" stroke-width="2">
+                  <rect x="45" y="156" width="48" height="48" rx="10" />
+                  <rect x="210" y="96" width="48" height="48" rx="10" />
+                  <rect x="360" y="96" width="48" height="48" rx="10" />
+                  <rect x="545" y="156" width="48" height="48" rx="10" stroke="#10b981" />
+                </g>
+                <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+                  <text x="69" y="184">01</text>
+                  <text x="234" y="124">DEMO</text>
+                  <text x="384" y="124">15M</text>
+                  <text x="569" y="184" fill="#34d399">OK</text>
+                </g>
+              </svg>
+              <p class="hero-caption">
+                Objetivo: reduzir o tempo entre interesse e decisão sem pressionar o cliente.
+              </p>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <p class="metric-value">01–12</p>
+              <p class="metric-label">Módulos Práticos</p>
+              <p class="metric-detail">Do gargalo inicial à operação diária no CRM</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value">15 min</p>
+              <p class="metric-label">Reunião de Fechamento</p>
+              <p class="metric-detail">Roteiro direto em 9 passos após interesse na demo</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value">24–48h</p>
+              <p class="metric-label">Janela de Follow-up</p>
+              <p class="metric-detail">Ritmo ativo quando o lead está engajado</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value">3 Campos</p>
+              <p class="metric-label">Estrutura de CRM</p>
+              <p class="metric-detail">Status + Próxima Ação + Data obrigatórios</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guia" class="section border-bottom">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="kicker">Trilha de Aprendizagem · 12 Etapas Práticas</p>
+              <h2>Guia Passo a Passo de Fechamento</h2>
+              <p class="section-subtitle">
+                Navegue pelos 12 módulos para dominar o fluxo completo — da abordagem inicial e demonstração enxuta até o controle de contrato e pagamento no CRM.
+              </p>
+            </div>
+
+            <div class="guide-toolbar">
+              <div class="progress-wrap">
+                <p class="progress-text" id="progress-text">0/12 concluídos (0%)</p>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="segmented-control" role="tablist" aria-label="Modo de visualização">
+                <button type="button" class="seg-btn active" id="mode-step-btn">Passo a Passo</button>
+                <button type="button" class="seg-btn" id="mode-all-btn">Visão Completa</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="workbench-grid" id="workbench-interactive">
+            <div class="mobile-module-nav">
+              <button
+                type="button"
+                class="mobile-index-toggle"
+                id="mobile-index-toggle"
+                aria-expanded="false"
+              >
+                <div>
+                  <span class="mobile-phase-label" id="mobile-phase-label">Navegação rápida</span>
+                  <strong class="mobile-active-title" id="mobile-active-title">
+                    01. Onde o processo estava travando
+                  </strong>
+                </div>
+                <span class="mobile-toggle-hint" id="mobile-toggle-hint">Todos os módulos ▾</span>
+              </button>
+
+              <div class="mobile-quick-strip" id="mobile-quick-strip" aria-label="Acesso rápido"></div>
+              <div class="mobile-index-list" id="mobile-index-list" hidden></div>
+            </div>
+
+            <aside class="desktop-sidebar" aria-label="Índice dos 12 módulos" id="desktop-sidebar"></aside>
+
+            <div class="stage-column" id="stage-top">
+              <div id="active-module-container"></div>
+            </div>
+          </div>
+
+          <div class="all-modules-list" id="workbench-all" hidden></div>
+        </div>
+      </section>
+
+      <section id="simulador" class="section section-alt border-bottom">
+        <div class="container">
+          <p class="kicker">Laboratório Prático · Módulos 06, 10, 11 e 12</p>
+          <h2>Simulador de CRM Orientado ao Próximo Passo</h2>
+          <p class="section-subtitle">
+            Teste a regra de ouro do CRM: tente registrar um lead sem próxima ação ou data, ou avance etapas para ver o encerramento automático de lembretes de assinatura e liberação após pagamento confirmado.
+          </p>
+
+          <div class="crm-grid">
+            <form class="card crm-form" id="crm-form">
+              <h3>Registrar Novo Lead no Trilho</h3>
+              <p class="muted-small">
+                O validador bloqueia leads sem Status + Próxima Ação + Data.
+              </p>
+
+              <div class="field">
+                <label for="crm-client">Cliente / Empresa</label>
+                <input id="crm-client" type="text" placeholder="Ex.: Clínica Solaris" />
+              </div>
+
+              <div class="field">
+                <label for="crm-project">Escopo resumido</label>
+                <input id="crm-project" type="text" placeholder="Ex.: Site + Painel" />
+              </div>
+
+              <div class="field">
+                <label for="crm-status">1. Status atual</label>
+                <select id="crm-status">
+                  <option value="Demo enviada">Demo enviada</option>
+                  <option value="Proposta enviada" selected>Proposta enviada</option>
+                  <option value="Contrato enviado">Contrato enviado</option>
+                  <option value="Contrato assinado - pagamento pendente">
+                    Contrato assinado - pagamento pendente
+                  </option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="crm-action">2. Próxima Ação obrigatória</label>
+                <input id="crm-action" type="text" value="Cobrar feedback" />
+              </div>
+
+              <div class="field">
+                <label for="crm-date">3. Data e horário</label>
+                <input
+                  id="crm-date"
+                  type="text"
+                  placeholder="Ex.: 28/08 às 14h (deixe vazio para testar)"
+                />
+              </div>
+
+              <div class="alert-box" id="crm-error" hidden></div>
+
+              <button type="submit" class="btn btn-primary full-width">
+                + Adicionar ao Trilho CRM
+              </button>
+            </form>
+
+            <div class="card crm-board">
+              <div class="crm-board-head">
+                <div>
+                  <h3>Trilho Ativo de Oportunidades</h3>
+                  <p class="muted-small">
+                    Clique em “Avançar Etapa” para observar as transições de contrato e pagamento.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="crm-reset-btn">
+                  Restaurar exemplos
+                </button>
+              </div>
+
+              <div class="crm-list" id="crm-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prova" class="section">
+        <div class="container">
+          <div class="card exam-card" id="exam-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Vértice</p>
+          <p class="footer-desc">
+            Guias práticos de tecnologia comercial · Prospecção, proposta, contrato e follow-up.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#visao-geral">Visão Geral</a>
+          <a href="#guia">Passo a Passo</a>
+          <a href="#simulador">Simulador CRM</a>
+          <a href="#prova">Prova Opcional</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
