@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice — Briefing de Criação de Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">V</span>
+      <strong>Vértice</strong>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-export-link" class="btn btn-outline">Exportar link</button>
+      <button type="button" id="btn-generate-pdf" class="btn btn-primary">Gerar PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner hidden" role="status"></div>
+
+    <form id="briefing-form" class="document-card">
+      <div class="doc-header">
+        <h1>BRIEFING DE CRIAÇÃO DE SITE</h1>
+        <p>Formulário para coleta de informações do cliente</p>
+      </div>
+
+      <!-- 1. Dados da empresa -->
+      <section class="section">
+        <h2>1. Dados da empresa</h2>
+        <div class="table-grid">
+          <div class="row"><label for="razaoSocial">Nome da empresa / Razão social</label><input id="razaoSocial" name="razaoSocial" type="text" /></div>
+          <div class="row"><label for="nomeComercial">Nome comercial</label><input id="nomeComercial" name="nomeComercial" type="text" /></div>
+          <div class="row"><label for="cnpj">CNPJ</label><input id="cnpj" name="cnpj" type="text" /></div>
+          <div class="row"><label for="responsavelProjeto">Responsável pelo projeto</label><input id="responsavelProjeto" name="responsavelProjeto" type="text" /></div>
+          <div class="row"><label for="telefoneWhatsapp">Telefone / WhatsApp</label><input id="telefoneWhatsapp" name="telefoneWhatsapp" type="text" /></div>
+          <div class="row"><label for="email">E-mail</label><input id="email" name="email" type="email" /></div>
+          <div class="row"><label for="enderecoCompleto">Endereço completo</label><input id="enderecoCompleto" name="enderecoCompleto" type="text" /></div>
+          <div class="row"><label for="cidadeEstado">Cidade / Estado</label><input id="cidadeEstado" name="cidadeEstado" type="text" /></div>
+          <div class="row"><label for="horarioAtendimento">Horário de atendimento</label><input id="horarioAtendimento" name="horarioAtendimento" type="text" /></div>
+        </div>
+      </section>
+
+      <!-- 2. Sobre a empresa -->
+      <section class="section">
+        <h2>2. Sobre a empresa</h2>
+        <div class="table-grid">
+          <div class="row"><label for="oQueFaz">O que a empresa faz?</label><textarea id="oQueFaz" name="oQueFaz" rows="2"></textarea></div>
+          <div class="row"><label for="historiaApresentacao">História / apresentação da empresa</label><textarea id="historiaApresentacao" name="historiaApresentacao" rows="3"></textarea></div>
+          <div class="row"><label for="principaisProdutosServicos">Principais produtos ou serviços</label><textarea id="principaisProdutosServicos" name="principaisProdutosServicos" rows="2"></textarea></div>
+          <div class="row"><label for="diferenciaisEmpresa">Diferenciais da empresa</label><textarea id="diferenciaisEmpresa" name="diferenciaisEmpresa" rows="2"></textarea></div>
+          <div class="row"><label for="publicoAlvo">Público-alvo</label><textarea id="publicoAlvo" name="publicoAlvo" rows="2"></textarea></div>
+          <div class="row"><label for="regioesAtendimento">Regiões / cidades onde atende</label><input id="regioesAtendimento" name="regioesAtendimento" type="text" /></div>
+        </div>
+      </section>
+
+      <!-- 3. Estrutura desejada para o site -->
+      <section class="section">
+        <h2>3. Estrutura desejada para o site</h2>
+        <p class="hint">Marque as páginas que deseja:</p>
+        <div class="check-grid cols-3" id="paginas-grid">
+          <label class="check-item"><input type="checkbox" name="paginas" value="Início" /><span>Início</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Sobre nós" /><span>Sobre nós</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Serviços" /><span>Serviços</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Produtos" /><span>Produtos</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Portfólio" /><span>Portfólio</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Depoimentos" /><span>Depoimentos</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Blog / Notícias" /><span>Blog / Notícias</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Contato" /><span>Contato</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Trabalhe conosco" /><span>Trabalhe conosco</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Área do cliente" /><span>Área do cliente</span></label>
+          <label class="check-item"><input type="checkbox" name="paginas" value="Orçamento" /><span>Orçamento</span></label>
+          <div class="check-item other-wrap">
+            <input type="checkbox" id="outraPaginaAtiva" name="outraPaginaAtiva" />
+            <label for="outraPaginaAtiva">Outra:</label>
+            <input type="text" id="outraPaginaTexto" name="outraPaginaTexto" placeholder="Especifique..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Identidade visual e referências -->
+      <section class="section">
+        <h2>4. Identidade visual e referências</h2>
+        <div class="table-grid">
+          <div class="row"><label for="coresPrincipais">Cores principais da marca</label><input id="coresPrincipais" name="coresPrincipais" type="text" /></div>
+          <div class="row"><label for="fontesTipografia">Fontes / tipografia (se houver)</label><input id="fontesTipografia" name="fontesTipografia" type="text" /></div>
+          <div class="row"><label for="sitesReferencia">Site(s) de referência que gosta</label><textarea id="sitesReferencia" name="sitesReferencia" rows="2"></textarea></div>
+          <div class="row"><label for="sitesConcorrentes">Sites de concorrentes / referências do segmento</label><textarea id="sitesConcorrentes" name="sitesConcorrentes" rows="2"></textarea></div>
+          <div class="row"><label for="estiloDesejado">Estilo desejado (moderno, elegante, simples, etc.)</label><input id="estiloDesejado" name="estiloDesejado" type="text" /></div>
+          <div class="row"><label for="oQueNaoDeseja">O que NÃO deseja no site?</label><textarea id="oQueNaoDeseja" name="oQueNaoDeseja" rows="2"></textarea></div>
+        </div>
+      </section>
+
+      <!-- 5. Materiais que o cliente deverá enviar -->
+      <section class="section">
+        <h2>5. Materiais que o cliente deverá enviar</h2>
+        <div class="list-checks">
+          <label class="check-item"><input type="checkbox" name="materiais" value="Logo em boa qualidade (preferencialmente PNG ou SVG)" /><span>Logo em boa qualidade (preferencialmente PNG ou SVG)</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Fotos da empresa" /><span>Fotos da empresa</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Fotos de produtos e serviços" /><span>Fotos de produtos e serviços</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Vídeos, se houver" /><span>Vídeos, se houver</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Textos institucionais" /><span>Textos institucionais</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Manual da marca, se houver" /><span>Manual da marca, se houver</span></label>
+          <label class="check-item"><input type="checkbox" name="materiais" value="Outros materiais relevantes" /><span>Outros materiais relevantes</span></label>
+        </div>
+      </section>
+
+      <!-- 6. Contatos e integrações -->
+      <section class="section">
+        <h2>6. Contatos e integrações</h2>
+        <div class="table-grid">
+          <div class="row"><label for="whatsappSite">WhatsApp que aparecerá no site</label><input id="whatsappSite" name="whatsappSite" type="text" /></div>
+          <div class="row"><label for="emailFormulario">E-mail para receber mensagens do formulário</label><input id="emailFormulario" name="emailFormulario" type="email" /></div>
+          <div class="row"><label for="instagram">Instagram</label><input id="instagram" name="instagram" type="text" /></div>
+          <div class="row"><label for="facebookOutrasRedes">Facebook / outras redes sociais</label><input id="facebookOutrasRedes" name="facebookOutrasRedes" type="text" /></div>
+          <div class="row"><label for="linkGoogleMaps">Link do Google Maps</label><input id="linkGoogleMaps" name="linkGoogleMaps" type="text" /></div>
+          <div class="row"><label for="linkCatalogoLojaSistema">Link de catálogo / loja / sistema</label><input id="linkCatalogoLojaSistema" name="linkCatalogoLojaSistema" type="text" /></div>
+          <div class="row">
+            <label>Deseja integração com WhatsApp?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="integracaoWhatsapp" value="sim" /> Sim</label>
+              <label><input type="radio" name="integracaoWhatsapp" value="nao" /> Não</label>
+            </div>
+          </div>
+          <div class="row">
+            <label>Deseja formulário de orçamento?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="formularioOrcamento" value="sim" /> Sim</label>
+              <label><input type="radio" name="formularioOrcamento" value="nao" /> Não</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Domínio, hospedagem e ferramentas -->
+      <section class="section">
+        <h2>7. Domínio, hospedagem e ferramentas</h2>
+        <div class="table-grid">
+          <div class="row"><label for="dominioAtual">Domínio atual (se houver)</label><input id="dominioAtual" name="dominioAtual" type="text" /></div>
+          <div class="row"><label for="hospedagemAtual">Hospedagem atual (se houver)</label><input id="hospedagemAtual" name="hospedagemAtual" type="text" /></div>
+          <div class="row"><label for="googleBusinessProfile">Google Business Profile</label><input id="googleBusinessProfile" name="googleBusinessProfile" type="text" /></div>
+          <div class="row"><label for="googleAnalytics">Google Analytics</label><input id="googleAnalytics" name="googleAnalytics" type="text" /></div>
+          <div class="row"><label for="googleSearchConsole">Google Search Console</label><input id="googleSearchConsole" name="googleSearchConsole" type="text" /></div>
+          <div class="row"><label for="outrosSistemasIntegracoes">Outros sistemas / integrações</label><textarea id="outrosSistemasIntegracoes" name="outrosSistemasIntegracoes" rows="2"></textarea></div>
+        </div>
+      </section>
+
+      <!-- 8. Funcionalidades especiais -->
+      <section class="section">
+        <h2>8. Funcionalidades especiais</h2>
+        <p class="hint">Descreva qualquer funcionalidade específica que deseja no site, por exemplo: agendamento, área restrita, catálogo, pagamentos, orçamento, mapa, integração com sistema, formulários personalizados, blog, automações etc.</p>
+        <textarea id="funcionalidadesEspeciais" name="funcionalidadesEspeciais" class="full-textarea" rows="5"></textarea>
+      </section>
+
+      <!-- 9. Objetivo principal do site -->
+      <section class="section">
+        <h2>9. Objetivo principal do site</h2>
+        <p class="hint">Qual é o principal resultado que você espera do site?</p>
+        <textarea id="objetivoPrincipal" name="objetivoPrincipal" class="full-textarea" rows="4"></textarea>
+      </section>
+
+      <!-- 10. Prazo e aprovação -->
+      <section class="section">
+        <h2>10. Prazo e aprovação</h2>
+        <div class="table-grid">
+          <div class="row"><label for="dataDesejadaEntrega">Data desejada para entrega</label><input id="dataDesejadaEntrega" name="dataDesejadaEntrega" type="text" /></div>
+          <div class="row"><label for="dataImportanteLancamento">Existe alguma data importante / lançamento?</label><input id="dataImportanteLancamento" name="dataImportanteLancamento" type="text" /></div>
+          <div class="row"><label for="responsavelAprovacao">Quem será responsável por aprovar o site?</label><input id="responsavelAprovacao" name="responsavelAprovacao" type="text" /></div>
+          <div class="row"><label for="contatoResponsavelAprovacao">E-mail / WhatsApp do responsável pela aprovação</label><input id="contatoResponsavelAprovacao" name="contatoResponsavelAprovacao" type="text" /></div>
+        </div>
+      </section>
+
+      <!-- 11. Observações adicionais -->
+      <section class="section">
+        <h2>11. Observações adicionais</h2>
+        <textarea id="observacoesAdicionais" name="observacoesAdicionais" class="full-textarea" rows="4"></textarea>
+      </section>
+
+      <!-- Pessoas envolvidas nesse projeto (ordem alfabética) -->
+      <section class="section divider-top">
+        <h2>Pessoas envolvidas nesse projeto</h2>
+        <div class="check-grid cols-3">
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Alexandre (Xandão)" /><span>Alexandre (Xandão)</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Ellen" /><span>Ellen</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Evellyn" /><span>Evellyn</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Felipe" /><span>Felipe</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="G.Bevenuto" /><span>G.Bevenuto</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Gabriel" /><span>Gabriel</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Henrique" /><span>Henrique</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Jildemar" /><span>Jildemar</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Pablício" /><span>Pablício</span></label>
+          <label class="check-item"><input type="checkbox" name="pessoas" value="Rafael" /><span>Rafael</span></label>
+        </div>
+      </section>
+
+      <!-- Checklist antes de iniciar o projeto -->
+      <section class="section divider-top">
+        <h2 class="small-title">Checklist antes de iniciar o projeto</h2>
+        <div class="check-grid cols-3">
+          <label class="check-item"><input type="checkbox" name="checklist" value="Informações da empresa recebidas" /><span>Informações da empresa recebidas</span></label>
+          <label class="check-item"><input type="checkbox" name="checklist" value="Logo e imagens recebidos" /><span>Logo e imagens recebidos</span></label>
+          <label class="check-item"><input type="checkbox" name="checklist" value="Textos recebidos" /><span>Textos recebidos</span></label>
+          <label class="check-item"><input type="checkbox" name="checklist" value="Páginas definidas" /><span>Páginas definidas</span></label>
+          <label class="check-item"><input type="checkbox" name="checklist" value="Funcionalidades definidas" /><span>Funcionalidades definidas</span></label>
+          <label class="check-item"><input type="checkbox" name="checklist" value="Domínio/hospedagem definidos" /><span>Domínio/hospedagem definidos</span></label>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <p>PDF elaborado por Rafael</p>
+      </footer>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
