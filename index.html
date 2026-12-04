@@ -335,16 +335,11 @@
         <section class="menu-box" aria-label="Menu principal da Comunidade Vértice">
           <h1>Arquitetura, Fechamento e Engenharia Web</h1>
 
-          <!-- ============================================================
-               COLE OS 3 LINKS NOS ATRIBUTOS href="(cole o link aqui)" ABAIXO
-               ============================================================ -->
           <nav class="menu-list" aria-label="Acessos principais">
             <a
               class="menu-btn"
               data-pillar="0"
-              href="(cole o link aqui)"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./Briefing/"
             >
               <div class="menu-left">
                 <span class="idx">01</span>
@@ -358,9 +353,7 @@
             <a
               class="menu-btn"
               data-pillar="1"
-              href="(cole o link aqui)"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./instrucaocfc/"
             >
               <div class="menu-left">
                 <span class="idx">02</span>
@@ -375,9 +368,7 @@
             <a
               class="menu-btn"
               data-pillar="2"
-              href="(cole o link aqui)"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="./Instrucaovendas/"
             >
               <div class="menu-left">
                 <span class="idx">03</span>
@@ -449,16 +440,6 @@
         btn.addEventListener("mouseleave", () => (activePillar = null));
         btn.addEventListener("focus", () => (activePillar = idx));
         btn.addEventListener("blur", () => (activePillar = null));
-
-        btn.addEventListener("click", (e) => {
-          const href = (btn.getAttribute("href") || "").trim();
-          if (!href || href === "(cole o link aqui)") {
-            e.preventDefault();
-            const title = btn.querySelector(".title").textContent.trim();
-            noticeText.textContent = `${title}: cole a URL no atributo href deste botão no HTML.`;
-            noticeBox.classList.add("visible");
-          }
-        });
       });
 
       document.querySelectorAll(".preset-btn").forEach((btn) => {
