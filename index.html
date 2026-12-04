@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comunidade Vértice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #060913;
+        --surface: rgba(10, 15, 29, 0.86);
+        --surface-hover: rgba(13, 20, 38, 0.94);
+        --border: rgba(255, 255, 255, 0.1);
+        --emerald: #10b981;
+        --blue: #3b82f6;
+        --purple: #8b5cf6;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--bg);
+        color: #f8fafc;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .app {
+        position: relative;
+        height: 100dvh;
+        width: 100vw;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        user-select: none;
+      }
+
+      #canvas-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      .scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(6, 9, 19, 0.86) 0%,
+          rgba(6, 9, 19, 0.58) 46%,
+          rgba(6, 9, 19, 0.12) 100%
+        );
+      }
+
+      header,
+      main,
+      footer {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-left: clamp(20px, 4vw, 40px);
+        padding-right: clamp(20px, 4vw, 40px);
+      }
+
+      header {
+        padding-top: clamp(20px, 3vh, 28px);
+        padding-bottom: 8px;
+      }
+
+      .brand {
+        font-family: "Outfit", system-ui, sans-serif;
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+      }
+
+      main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .menu-box {
+        width: 100%;
+        max-width: 580px;
+      }
+
+      h1 {
+        font-family: "Outfit", system-ui, sans-serif;
+        font-size: clamp(1.65rem, 3.3vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        text-wrap: balance;
+        margin-bottom: clamp(18px, 2.8vh, 28px);
+      }
+
+      .menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: #f8fafc;
+        box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.5);
+        transition:
+          background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .menu-btn:hover,
+      .menu-btn:focus-visible {
+        background: var(--surface-hover);
+        outline: none;
+      }
+
+      .menu-btn[data-pillar="0"]:hover,
+      .menu-btn[data-pillar="0"]:focus-visible {
+        border-color: rgba(16, 185, 129, 0.65);
+        box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.3);
+      }
+
+      .menu-btn[data-pillar="1"]:hover,
+      .menu-btn[data-pillar="1"]:focus-visible {
+        border-color: rgba(59, 130, 246, 0.65);
+        box-shadow: 0 12px 32px -12px rgba(59, 130, 246, 0.3);
+      }
+
+      .menu-btn[data-pillar="2"]:hover,
+      .menu-btn[data-pillar="2"]:focus-visible {
+        border-color: rgba(139, 92, 246, 0.65);
+        box-shadow: 0 12px 32px -12px rgba(139, 92, 246, 0.3);
+      }
+
+      .menu-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .idx {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .menu-btn[data-pillar="0"] .idx,
+      .menu-btn[data-pillar="0"] .arrow {
+        color: #34d399;
+      }
+
+      .menu-btn[data-pillar="1"] .idx,
+      .menu-btn[data-pillar="1"] .arrow {
+        color: #60a5fa;
+      }
+
+      .menu-btn[data-pillar="2"] .idx,
+      .menu-btn[data-pillar="2"] .arrow {
+        color: #a78bfa;
+      }
+
+      .kicker {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #94a3b8;
+        margin-bottom: 2px;
+      }
+
+      .title {
+        font-family: "Outfit", system-ui, sans-serif;
+        font-size: clamp(0.9rem, 1.15vw, 1rem);
+        font-weight: 600;
+        line-height: 1.35;
+        color: #f8fafc;
+        text-wrap: balance;
+      }
+
+      .arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .menu-btn:hover .arrow {
+        transform: translate(2px, -2px);
+      }
+
+      .notice {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: #0d1528;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.78rem;
+        color: #e2e8f0;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .notice.visible {
+        display: flex;
+      }
+
+      .notice button {
+        background: transparent;
+        border: 0;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 2px 6px;
+      }
+
+      footer {
+        padding-top: 8px;
+        padding-bottom: clamp(16px, 2.5vh, 24px);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .preset-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 8px;
+        background: rgba(11, 17, 32, 0.9);
+        border: 1px solid var(--border);
+      }
+
+      .preset-btn,
+      .pause-btn {
+        background: transparent;
+        border: 0;
+        color: #94a3b8;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .preset-btn.active {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .pause-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(11, 17, 32, 0.9);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: #60a5fa;
+      }
+    </style>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="app">
+      <div id="canvas-wrap" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <header>
+        <span class="brand">Comunidade Vértice</span>
+      </header>
+
+      <main>
+        <section class="menu-box" aria-label="Menu principal da Comunidade Vértice">
+          <h1>Arquitetura, Fechamento e Engenharia Web</h1>
+
+          <!-- ============================================================
+               COLE OS 3 LINKS NOS ATRIBUTOS href="(cole o link aqui)" ABAIXO
+               ============================================================ -->
+          <nav class="menu-list" aria-label="Acessos principais">
+            <a
+              class="menu-btn"
+              data-pillar="0"
+              href="(cole o link aqui)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="menu-left">
+                <span class="idx">01</span>
+                <div>
+                  <div class="title">Briefing de Criação de Site</div>
+                </div>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="menu-btn"
+              data-pillar="1"
+              href="(cole o link aqui)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="menu-left">
+                <span class="idx">02</span>
+                <div>
+                  <div class="kicker">Instruções de:</div>
+                  <div class="title">Conversa / Fechamento com o Cliente</div>
+                </div>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="menu-btn"
+              data-pillar="2"
+              href="(cole o link aqui)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="menu-left">
+                <span class="idx">03</span>
+                <div>
+                  <div class="kicker">Instruções de:</div>
+                  <div class="title">
+                    Engenharia freelance com segurança, continuidade e rigor de serviço.
+                  </div>
+                </div>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+
+          <div id="link-notice" class="notice" role="status">
+            <span id="notice-text"></span>
+            <button type="button" id="close-notice" aria-label="Fechar">✕</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="controls">
+          <div class="preset-group" role="group" aria-label="Câmera 3D">
+            <button type="button" class="preset-btn active" data-preset="orbita">
+              Órbita
+            </button>
+            <button type="button" class="preset-btn" data-preset="vertice">
+              Vértice
+            </button>
+            <button type="button" class="preset-btn" data-preset="onda">
+              Onda 3D
+            </button>
+          </div>
+          <button
+            type="button"
+            id="toggle-pause"
+            class="pause-btn"
+            aria-label="Pausar animação 3D"
+            title="Pausar / Retomar"
+          >
+            ❚❚
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      // --- Controle dos botões e aviso de link placeholder ---
+      let activePillar = null;
+      let currentPreset = "orbita";
+      let isPaused = false;
+
+      const noticeBox = document.getElementById("link-notice");
+      const noticeText = document.getElementById("notice-text");
+      const closeNoticeBtn = document.getElementById("close-notice");
+
+      closeNoticeBtn.addEventListener("click", () => {
+        noticeBox.classList.remove("visible");
+      });
+
+      document.querySelectorAll(".menu-btn").forEach((btn) => {
+        const idx = Number(btn.dataset.pillar);
+
+        btn.addEventListener("mouseenter", () => (activePillar = idx));
+        btn.addEventListener("mouseleave", () => (activePillar = null));
+        btn.addEventListener("focus", () => (activePillar = idx));
+        btn.addEventListener("blur", () => (activePillar = null));
+
+        btn.addEventListener("click", (e) => {
+          const href = (btn.getAttribute("href") || "").trim();
+          if (!href || href === "(cole o link aqui)") {
+            e.preventDefault();
+            const title = btn.querySelector(".title").textContent.trim();
+            noticeText.textContent = `${title}: cole a URL no atributo href deste botão no HTML.`;
+            noticeBox.classList.add("visible");
+          }
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentPreset = btn.dataset.preset;
+          document
+            .querySelectorAll(".preset-btn")
+            .forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      const pauseBtn = document.getElementById("toggle-pause");
+      pauseBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        pauseBtn.textContent = isPaused ? "▶" : "❚❚";
+        pauseBtn.style.color = isPaused ? "#34d399" : "#60a5fa";
+      });
+
+      // --- Cena 3D Three.js ---
+      const container = document.getElementById("canvas-wrap");
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060913);
+      scene.fog = new THREE.FogExp2(0x060913, 0.055);
+
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / Math.max(container.clientHeight, 1),
+        0.1,
+        100
+      );
+      camera.position.set(0.6, 0.7, 8.2);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      scene.add(new THREE.HemisphereLight(0x60a5fa, 0x090d1a, 0.65));
+
+      const keyLight = new THREE.DirectionalLight(0xe0f2fe, 2.2);
+      keyLight.position.set(5, 7, 6);
+      scene.add(keyLight);
+
+      const emeraldLight = new THREE.PointLight(0x10b981, 6.5, 18, 1.5);
+      emeraldLight.position.set(-3.8, 2.2, 2.5);
+      scene.add(emeraldLight);
+
+      const blueLight = new THREE.PointLight(0x3b82f6, 6.5, 18, 1.5);
+      blueLight.position.set(3.6, 1.4, 3.2);
+      scene.add(blueLight);
+
+      const purpleLight = new THREE.PointLight(0x8b5cf6, 7.0, 18, 1.5);
+      purpleLight.position.set(0.5, -2.5, -3.2);
+      scene.add(purpleLight);
+
+      const sculptureGroup = new THREE.Group();
+      sculptureGroup.position.set(2.35, 0.15, 0);
+      scene.add(sculptureGroup);
+
+      const coreMesh = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.88, 0),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x3b82f6,
+          metalness: 0.18,
+          roughness: 0.08,
+          clearcoat: 1.0,
+          iridescence: 0.95,
+          transmission: 0.72,
+          transparent: true,
+          opacity: 0.95,
+          ior: 1.58,
+          thickness: 1.6,
+          attenuationColor: new THREE.Color(0x10b981),
+          flatShading: true,
+        })
+      );
+      sculptureGroup.add(coreMesh);
+
+      const innerFrame = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.18, 0)),
+        new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.85 })
+      );
+      sculptureGroup.add(innerFrame);
+
+      const outerIcoGeo = new THREE.IcosahedronGeometry(1.52, 1);
+      const outerWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(outerIcoGeo),
+        new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.65 })
+      );
+      sculptureGroup.add(outerWire);
+
+      const ringConfigs = [
+        { radius: 2.02, tube: 0.032, color: 0x10b981, emissive: 0x064e3b, tx: 0.65, ty: 0.35 },
+        { radius: 2.36, tube: 0.028, color: 0x3b82f6, emissive: 0x1e3a8a, tx: -0.58, ty: 0.72 },
+        { radius: 2.7, tube: 0.024, color: 0x8b5cf6, emissive: 0x4c1d95, tx: 1.08, ty: -0.45 },
+      ];
+
+      const ringMeshes = [];
+      const ringMaterials = [];
+      ringConfigs.forEach((cfg) => {
+        const mat = new THREE.MeshStandardMaterial({
+          color: cfg.color,
+          emissive: cfg.emissive,
+          emissiveIntensity: 0.45,
+          metalness: 0.9,
+          roughness: 0.18,
+        });
+        const mesh = new THREE.Mesh(
+          new THREE.TorusGeometry(cfg.radius, cfg.tube, 18, 128),
+          mat
+        );
+        mesh.rotation.set(cfg.tx, cfg.ty, 0);
+        sculptureGroup.add(mesh);
+        ringMeshes.push(mesh);
+        ringMaterials.push(mat);
+      });
+
+      const pillarColors = [
+        new THREE.Color("#10b981"),
+        new THREE.Color("#3b82f6"),
+        new THREE.Color("#8b5cf6"),
+      ];
+
+      const NODE_COUNT = 24;
+      const nodesInstanced = new THREE.InstancedMesh(
+        new THREE.OctahedronGeometry(0.068, 0),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.85, roughness: 0.15 }),
+        NODE_COUNT
+      );
+      nodesInstanced.frustumCulled = false;
+      for (let i = 0; i < NODE_COUNT; i++) {
+        nodesInstanced.setColorAt(i, pillarColors[i % 3]);
+      }
+      nodesInstanced.instanceColor.needsUpdate = true;
+      sculptureGroup.add(nodesInstanced);
+
+      // Onda 3D Topográfica
+      const waveUniforms = { uTime: { value: 0 }, uWaveAmp: { value: 0.55 } };
+      const waveGeo = new THREE.PlaneGeometry(28, 18, 76, 52);
+      waveGeo.rotateX(-Math.PI / 2);
+
+      const waveMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        metalness: 0.72,
+        roughness: 0.28,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.42,
+      });
+
+      waveMat.onBeforeCompile = (shader) => {
+        shader.uniforms.uTime = waveUniforms.uTime;
+        shader.uniforms.uWaveAmp = waveUniforms.uWaveAmp;
+
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            "#include <common>",
+            `#include <common>
+            uniform float uTime;
+            uniform float uWaveAmp;
+            varying float vWaveHeight;
+            varying float vWaveX;`
+          )
+          .replace(
+            "#include <begin_vertex>",
+            `#include <begin_vertex>
+            float w1 = sin(transformed.x * 0.42 + uTime * 0.85) * cos(transformed.z * 0.38 - uTime * 0.65);
+            float w2 = sin((transformed.x + transformed.z) * 0.28 - uTime * 0.55) * 0.65;
+            float elevation = (w1 + w2) * uWaveAmp;
+            transformed.y += elevation;
+            vWaveHeight = elevation;
+            vWaveX = transformed.x;`
+          );
+
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <common>",
+            `#include <common>
+            varying float vWaveHeight;
+            varying float vWaveX;`
+          )
+          .replace(
+            "#include <color_fragment>",
+            `#include <color_fragment>
+            vec3 emerald = vec3(0.063, 0.725, 0.506);
+            vec3 azure   = vec3(0.231, 0.510, 0.965);
+            vec3 violet  = vec3(0.545, 0.361, 0.965);
+            float t = clamp((vWaveX + 12.0) / 24.0, 0.0, 1.0);
+            vec3 gradColor = t < 0.5 ? mix(emerald, azure, t * 2.0) : mix(azure, violet, (t - 0.5) * 2.0);
+            float crest = smoothstep(-0.2, 0.75, vWaveHeight);
+            diffuseColor.rgb = mix(gradColor * 0.65, gradColor * 1.45, crest);`
+          );
+      };
+
+      const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+      waveMesh.position.set(0, -2.55, -1.8);
+      scene.add(waveMesh);
+
+      // Parallax do mouse e resize
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      window.addEventListener("pointermove", (e) => {
+        pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.ty = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / Math.max(container.clientHeight, 1);
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const _vec3 = new THREE.Vector3();
+      const _dummy = new THREE.Object3D();
+      const _targetPos = new THREE.Vector3();
+      const _targetLook = new THREE.Vector3();
+      const _currentLook = new THREE.Vector3();
+
+      let lastTime = performance.now();
+      let elapsed = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const now = performance.now();
+        const rawDelta = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        const delta = isPaused ? 0 : rawDelta;
+        elapsed += delta;
+        waveUniforms.uTime.value = elapsed;
+
+        const targetAmp =
+          currentPreset === "onda" ? 0.85 : activePillar !== null ? 0.68 : 0.52;
+        waveUniforms.uWaveAmp.value = THREE.MathUtils.damp(
+          waveUniforms.uWaveAmp.value,
+          targetAmp,
+          4,
+          rawDelta
+        );
+
+        pointer.x = THREE.MathUtils.damp(pointer.x, pointer.tx, 5, rawDelta);
+        pointer.y = THREE.MathUtils.damp(pointer.y, pointer.ty, 5, rawDelta);
+
+        const isWide = container.clientWidth >= 1024;
+        sculptureGroup.position.x = THREE.MathUtils.damp(
+          sculptureGroup.position.x,
+          isWide ? (currentPreset === "onda" ? 1.8 : 2.35) : 0,
+          4.5,
+          rawDelta
+        );
+        sculptureGroup.position.y = THREE.MathUtils.damp(
+          sculptureGroup.position.y,
+          (isWide ? 0.12 : 1.05) + Math.sin(elapsed * 0.9) * (isPaused ? 0 : 0.1),
+          4.5,
+          rawDelta
+        );
+        sculptureGroup.scale.setScalar(
+          THREE.MathUtils.damp(sculptureGroup.scale.x, isWide ? 1.0 : 0.72, 4.5, rawDelta)
+        );
+
+        coreMesh.rotation.y += delta * 0.36;
+        coreMesh.rotation.x += delta * 0.21;
+        innerFrame.rotation.y -= delta * 0.48;
+        innerFrame.rotation.z += delta * 0.28;
+        outerWire.rotation.y += delta * 0.14;
+        outerWire.rotation.x -= delta * 0.08;
+
+        sculptureGroup.rotation.y = THREE.MathUtils.damp(
+          sculptureGroup.rotation.y,
+          pointer.x * 0.28,
+          4,
+          rawDelta
+        );
+        sculptureGroup.rotation.x = THREE.MathUtils.damp(
+          sculptureGroup.rotation.x,
+          -pointer.y * 0.18,
+          4,
+          rawDelta
+        );
+
+        ringMeshes.forEach((ring, idx) => {
+          ring.rotation.z += delta * (idx % 2 === 0 ? 1 : -1) * (0.28 + idx * 0.08);
+          const focused = activePillar === idx;
+          const s = THREE.MathUtils.damp(
+            ring.scale.x,
+            focused ? 1.1 : activePillar !== null ? 0.96 : 1.0,
+            6,
+            rawDelta
+          );
+          ring.scale.setScalar(s);
+          ringMaterials[idx].emissiveIntensity = THREE.MathUtils.damp(
+            ringMaterials[idx].emissiveIntensity,
+            focused ? 1.45 : activePillar !== null ? 0.22 : 0.48,
+            6,
+            rawDelta
+          );
+        });
+
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const ringIdx = i % 3;
+          const cfg = ringConfigs[ringIdx];
+          const ringMesh = ringMeshes[ringIdx];
+          const angle =
+            (i / (NODE_COUNT / 3)) * Math.PI * 2 +
+            elapsed * (0.42 + ringIdx * 0.12) * (ringIdx % 2 === 0 ? 1 : -1);
+          const r = cfg.radius * ringMesh.scale.x;
+          _vec3.set(Math.cos(angle) * r, Math.sin(angle) * r, 0).applyEuler(ringMesh.rotation);
+          _dummy.position.copy(_vec3);
+          _dummy.rotation.set(elapsed + i, elapsed * 0.8 + i, 0);
+          _dummy.scale.setScalar(activePillar === ringIdx ? 1.35 : 1.0);
+          _dummy.updateMatrix();
+          nodesInstanced.setMatrixAt(i, _dummy.matrix);
+        }
+        nodesInstanced.instanceMatrix.needsUpdate = true;
+
+        emeraldLight.intensity = THREE.MathUtils.damp(
+          emeraldLight.intensity,
+          activePillar === 0 ? 12 : 6.2,
+          5,
+          rawDelta
+        );
+        blueLight.intensity = THREE.MathUtils.damp(
+          blueLight.intensity,
+          activePillar === 1 ? 12 : 6.2,
+          5,
+          rawDelta
+        );
+        purpleLight.intensity = THREE.MathUtils.damp(
+          purpleLight.intensity,
+          activePillar === 2 ? 12.5 : 6.8,
+          5,
+          rawDelta
+        );
+
+        if (currentPreset === "vertice") {
+          _targetPos.set(1.2 + pointer.x * 0.4, 1.4 + pointer.y * 0.3, 6.4);
+          _targetLook.set(isWide ? 1.15 : 0, 0.1, 0);
+        } else if (currentPreset === "onda") {
+          _targetPos.set(-0.8 + pointer.x * 0.45, 2.25 + pointer.y * 0.3, 9.2);
+          _targetLook.set(isWide ? 0.65 : 0, -0.75, -0.6);
+        } else {
+          _targetPos.set(0.35 + pointer.x * 0.45, 0.65 + pointer.y * 0.32, 8.1);
+          _targetLook.set(isWide ? 0.75 : 0, 0, 0);
+        }
+
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetPos.x, 3.8, rawDelta);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetPos.y, 3.8, rawDelta);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetPos.z, 3.8, rawDelta);
+
+        _currentLook.x = THREE.MathUtils.damp(_currentLook.x, _targetLook.x, 4.2, rawDelta);
+        _currentLook.y = THREE.MathUtils.damp(_currentLook.y, _targetLook.y, 4.2, rawDelta);
+        _currentLook.z = THREE.MathUtils.damp(_currentLook.z, _targetLook.z, 4.2, rawDelta);
+        camera.lookAt(_currentLook);
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>
